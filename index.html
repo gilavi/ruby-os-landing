@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruby OS — Creative Task Management for Mac</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: #0C0C14;
+      color: #EEEEF2;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    nav {
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.03em;
+    }
+    .logo span { color: #7B68F0; }
+    nav a {
+      font-size: 13px;
+      color: #7878A0;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: #EEEEF2; }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 80px 0 40px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 5px 14px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #7B68F0;
+      background: rgba(123,104,240,0.12);
+      border: 1px solid rgba(123,104,240,0.25);
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, #7B68F0, #A78BFA);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 17px;
+      color: #7878A0;
+      max-width: 520px;
+      margin: 0 auto 32px;
+      line-height: 1.6;
+    }
+    .cta-group {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 28px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(135deg, #7B68F0, #5B4BDB);
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(123,104,240,0.35);
+      transition: all 0.2s;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 28px rgba(123,104,240,0.45);
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 48px;
+      padding: 0 28px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #7878A0;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-secondary:hover {
+      color: #EEEEF2;
+      border-color: rgba(255,255,255,0.2);
+    }
+    .meta {
+      font-size: 12px;
+      color: #505068;
+      margin-top: 12px;
+    }
+
+    /* Screenshot */
+    .screenshot {
+      margin: 60px 0;
+      text-align: center;
+    }
+    .screenshot img {
+      max-width: 100%;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(123,104,240,0.1);
+    }
+
+    /* Features */
+    .features {
+      padding: 60px 0;
+    }
+    .features h2 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .feature-card {
+      padding: 28px 24px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 14px;
+      transition: border-color 0.2s;
+    }
+    .feature-card:hover {
+      border-color: rgba(123,104,240,0.3);
+    }
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(123,104,240,0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      font-size: 18px;
+    }
+    .feature-card h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.01em;
+    }
+    .feature-card p {
+      font-size: 13px;
+      color: #7878A0;
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    footer {
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      text-align: center;
+    }
+    footer p {
+      font-size: 12px;
+      color: #505068;
+    }
+    footer a {
+      color: #7B68F0;
+      text-decoration: none;
+    }
+
+    @media (max-width: 640px) {
+      .hero h1 { font-size: 32px; }
+      .hero p { font-size: 15px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .cta-group { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <nav>
+      <div class="logo"><span>Ruby</span> OS</div>
+      <a href="https://github.com/gilavi/ruby-os">GitHub</a>
+    </nav>
+
+    <section class="hero">
+      <div class="badge">v0.1.0 — Now Available</div>
+      <h1>Creative tasks,<br><em>organized.</em></h1>
+      <p>Ruby OS is a desktop app for managing creative projects. Import tasks, generate file names, create folder structures, and build briefs — all in one place.</p>
+      <div class="cta-group">
+        <a href="https://github.com/gilavi/ruby-os/releases/download/v0.1.0/Ruby.OS-0.1.0-arm64.dmg" class="btn-primary">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download for Mac
+        </a>
+        <a href="https://github.com/gilavi/ruby-os" class="btn-secondary">
+          <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
+          View Source
+        </a>
+      </div>
+      <p class="meta">macOS 10.12+ (Apple Silicon) &middot; 98 MB</p>
+    </section>
+
+    <section class="screenshot">
+      <img src="screenshot.png" alt="Ruby OS — Task Dashboard" />
+    </section>
+
+    <section class="features">
+      <h2>Everything you need for creative tasks</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">&#9997;</div>
+          <h3>Task Dashboard</h3>
+          <p>See all your tasks at a glance. Import from CSV, filter by status, and dive into any task with one click.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#10024;</div>
+          <h3>Smart File Naming</h3>
+          <p>Generate brand-consistent file names with built-in naming conventions for 10+ brands, platforms, and languages.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128193;</div>
+          <h3>Folder Generation</h3>
+          <p>Auto-detect folder structures from task descriptions. Edit the tree, then create folders on your Mac with one click.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128221;</div>
+          <h3>Creative Briefs</h3>
+          <p>Turn raw task data into structured creative briefs. Edit inline like a Notion doc — no buttons, just content.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#127912;</div>
+          <h3>Light & Dark Mode</h3>
+          <p>Beautiful design with carefully crafted light and dark themes that are easy on the eyes.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">&#128268;</div>
+          <h3>CSV Import</h3>
+          <p>Works with exports from Plane, Linear, Jira, Notion, Asana, or any CSV with a title column.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Built by <a href="https://github.com/gilavi">gilavi</a> &middot; <a href="https://github.com/gilavi/ruby-os">Source on GitHub</a></p>
+    </footer>
+  </div>
+
+</body>
+</html>
